@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  html {
+    font-family: 'Instrument Sans', sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100;
+  }
+  
+  h1, h2, h3, h4 {
+    font-family: 'Italiana', serif;
+  }
+  
+  .font-mono {
+    font-family: 'Bai Jamjuree', monospace;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-semibold 
+           hover:bg-purple-700 transition-colors duration-300 
+           shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-accent text-accent px-6 py-3 rounded-lg font-semibold 
+           hover:bg-accent hover:text-white transition-colors duration-300;
+  }
+  
+  .card {
+    @apply bg-white dark:bg-dark-surface rounded-2xl shadow-lg 
+           hover:shadow-2xl transition-shadow duration-300 border 
+           border-gray-200 dark:border-gray-700;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-300 
+           dark:border-gray-600 bg-white dark:bg-gray-800 
+           focus:outline-none focus:ring-2 focus:ring-accent 
+           focus:border-transparent transition-all duration-200;
+  }
+  
+  .nav-link {
+    @apply relative text-gray-700 dark:text-gray-300 hover:text-accent 
+           dark:hover:text-purple-300 transition-colors duration-200 
+           after:absolute after:bottom-[-2px] after:left-0 after:w-0 
+           after:h-0.5 after:bg-accent after:transition-all after:duration-300 
+           hover:after:w-full;
+  }
+  
+  .dropdown-panel {
+    @apply absolute left-0 top-full mt-2 opacity-0 invisible 
+           group-hover:opacity-100 group-hover:visible 
+           transition-all duration-300 ease-out bg-white 
+           dark:bg-dark-surface shadow-2xl rounded-xl min-w-[240px] 
+           border border-gray-100 dark:border-gray-700 backdrop-blur-sm 
+           bg-opacity-95 dark:bg-opacity-95;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+/* Ensure smooth scrolling */
+.scroll-smooth {
+  scroll-behavior: smooth;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
